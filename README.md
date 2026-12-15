@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Animated Waving Gradient Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0A1120,50:1E1B4B,100:00D2FF&height=210&section=header&text=Pankaj%20Yadav&fontSize=56&fontColor=FFFFFF&fontAlignY=38&desc=Senior%20DevSecOps%20Engineer%20%26%20Cloud%20Solutions%20Architect&descSize=19&descAlignY=62&font=Outfit&animation=twinkling" width="100%" alt="Pankaj Yadav Banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0A1120,50:1E1B4B,100:00D2FF&height=210&section=header&text=Pankaj%20Yadav&fontSize=56&fontColor=FFFFFF&fontAlignY=38&desc=Senior%20DevSecOps%20Engineer%20%7C%20Cloud%20Solutions%20Architect&descSize=19&descAlignY=62&font=Outfit&animation=twinkling" width="100%" alt="Pankaj Yadav Banner" />
 
 <br/>
 
@@ -294,4 +294,4 @@ flowchart LR
 <br/>
 
 <!-- Animated Waving Footer Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D2FF,50:1E1B4B,100:0A1120&height=120&section=footer&text=Architecting%20Secure%2C%20Automated%20%26%20Cost-Optimal%20Cloud%20Platforms&fontSize=20&fontColor=FFFFFF&fontAlignY=65&font=Outfit&animation=twinkling" width="100%" alt="Pankaj Yadav Footer" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D2FF,50:1E1B4B,100:0A1120&height=120&section=footer&text=Architecting%20Secure%2C%20Automated%20and%20Cost-Optimal%20Cloud%20Platforms&fontSize=20&fontColor=FFFFFF&fontAlignY=65&font=Outfit&animation=twinkling" width="100%" alt="Pankaj Yadav Footer" />
