@@ -38,7 +38,8 @@
 **[2. Zero-Trust Network](#2-zero-trust-hub-spoke-networking--security)** •
 **[3. DevSecOps CI/CD](#3-devsecops-automation--cicd-governance)** •
 **[4. Cloud Migration](#4-enterprise-cloud-migration-framework)** •
-**[5. FinOps & BCDR](#5-finops-policy-governance--observability)** •
+**[5. FinOps & Observability](#5-finops-policy-governance--observability)** •
+**[6. BCDR & Leadership](#6-business-continuity-resiliency--technical-leadership)** •
 **[Tech Stack](#-enterprise-toolchain--capabilities)** •
 **[GitHub Stats](#-live-github-analytics)**
 
@@ -82,6 +83,8 @@
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:A78BFA,50:00D2FF,100:0A1120&height=3" width="100%" alt="divider" />
 
 ## 🧩 Executive Summary & Architectural Pillars
+
+> **Principal Engineering Focus:** Designing secure, compliant, and cost-predictable Azure cloud platforms through modular **Infrastructure as Code (Terraform & Bicep)**, **Zero-Trust Hub-Spoke networking**, **OIDC-federated DevSecOps pipelines**, **6R wave-based migrations**, and **automated FinOps governance**.
 
 <table width="100%">
   <tr>
@@ -154,6 +157,11 @@ flowchart TB
 | **Dual-IaC Readiness** | Modular Terraform (`>=1.6`) complemented by Azure Verified Modules in Bicep | `modules/` & `modules/bicep/` |
 | **Tagging Compliance** | Mandatory `Environment`, `Owner`, `CostCenter`, and `ManagedBy` tags | Azure Policy (`deny` effect) |
 
+- **Subscription Vending & Guardrails:** Separates `Platform` (Identity, Management, Connectivity) from workload `Landing Zones` (`Corp`, `Online`) and `Sandbox` to contain blast radius.
+- **Immutable State Hygiene:** Enforces remote `azurerm` state storage with versioning, lease locking, and strict `.gitignore` exclusion of `.tfstate`, `.terraform/`, and secret `.tfvars`.
+- **Dual-IaC Enterprise Parity:** Provides reusable Terraform modules (`>= 1.6`) alongside Azure Verified Modules (AVM) in Bicep for platform and app teams.
+- **Compliance-by-Default:** Applies deny-level Azure Policies at Management Group scope so non-compliant tags or unapproved SKUs are blocked at deployment time.
+
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:A78BFA,50:00D2FF,100:0A1120&height=3" width="100%" alt="divider" />
 
 ## 2. Zero-Trust Hub-Spoke Networking & Security
@@ -208,6 +216,11 @@ sequenceDiagram
 | **4. Gated Apply** | OIDC login + saved `tfplan` execution | Requires manual environment approval for `uat`/`prod` |
 | **5. Drift Detection** | Nightly cron `terraform plan -detailed-exitcode` | Exit code `2` triggers Teams/Slack drift webhook |
 
+- **Zero Stored Credentials:** Uses OpenID Connect (OIDC) federated identity tokens for both Azure DevOps (`AzureCLI@2`) and GitHub Actions (`azure/login@v2`), eliminating long-lived client secrets.
+- **Shift-Left Security Assurance:** Blocks `HIGH`/`CRITICAL` IaC misconfigurations (Checkov, Trivy) and hardcoded secrets (Gitleaks) directly on pull requests before plan generation.
+- **FinOps PR Cost Gate:** Runs `infracost` and `evaluate_policy_gate.py` on every infrastructure change to flag and block unapproved monthly spend increases.
+- **Continuous Drift Governance:** Executes scheduled nightly drift detection across `dev`, `uat`, and `prod` via `check_drift.sh`, alerting operations immediately on out-of-band portal edits.
+
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:A78BFA,50:00D2FF,100:0A1120&height=3" width="100%" alt="divider" />
 
 ## 4. Enterprise Cloud Migration Framework
@@ -249,6 +262,27 @@ flowchart LR
 | **Tag Governance** | `require-mandatory-tags.json` + `Enforce-TagCompliance.ps1` | 100% cost-center attribution across resource groups |
 | **Spend Anomaly Gate** | `finops_budget_analyzer.py` + `finops-alert-rules.json` | Alerts at 80% actual, 100% forecasted, and >20% delta spikes |
 | **KQL Hunting** | `kql-queries.kql` | Identifies `<5%` CPU idle VMs, Firewall denies, and KV failures |
+
+- **Automated Waste Elimination:** Discovers unattached Managed Disks, unassociated Public IPs, and detached NICs across subscriptions (`Find-OrphanedResources.ps1`) with a safe 14-day quarantine-and-cleanup runbook.
+- **Off-Hours Compute Optimization:** Evaluates non-production VM deallocation windows (`auto_shutdown_scheduler.py`) and blocks oversized GPU/M-series SKUs in `dev`/`uat` via Azure Policy.
+- **Proactive Anomaly Triage:** Compares rolling spend against baselines (`finops_budget_analyzer.py`) and triggers 80% actual / 100% forecasted budget alerts before end-of-month overruns.
+- **Security & Cost Telemetry:** Centralizes Firewall deny logs, Key Vault failed-access audits, and `<5%` CPU VM rightsizing queries in Log Analytics KQL.
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:00D2FF,100:A78BFA&height=3" width="100%" alt="divider" />
+
+## 6. Business Continuity, Resiliency & Technical Leadership
+
+```mermaid
+flowchart LR
+    Tiering["RPO / RTO Tiering<br/>Tier-1 vs Tier-2 Workloads"] --> Protection["Data & Secret Protection<br/>Backup + Soft Delete + Purge Guard"]
+    Protection --> CutoverSafety["Deterministic Cutover Safety<br/>Source Preserved + T+60m Rollback"]
+    CutoverSafety --> Enablement["Platform Enablement<br/>Golden Modules + Runbook Handoffs"]
+```
+
+- **Resilient State & Secret Recovery:** Enforces 90-day soft-delete retention and purge protection on Key Vaults (`purge_soft_delete_on_destroy = false`), paired with geo-replicated Azure Backup verification post-cutover.
+- **Deterministic Cutover & Rollback:** Preserves source on-premises VMs powered-off during migration waves with explicit `T-30m` Go/No-Go checkpoints and `T+60m` DNS/VIP rollback triggers.
+- **Reusable Golden Templates:** Empowers product squads to self-serve compliant cloud infrastructure using standardized Terraform/Bicep modules and plug-and-play CI/CD pipeline templates.
+- **Operational & Stakeholder Alignment:** Bridges architecture design, CAB change governance, vendor/app-owner cutover coordination, and SRE hypercare sign-off through repeatable runbooks.
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:A78BFA,50:00D2FF,100:0A1120&height=3" width="100%" alt="divider" />
 
