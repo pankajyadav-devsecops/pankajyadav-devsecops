@@ -78,6 +78,34 @@
       <code>automation/</code> • <code>policies/</code> • <code>observability/</code> • <code>runbooks/</code>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>☸️ <a href="https://github.com/pankajyadav-devsecops/aks-gitops-zero-trust-platform">aks-gitops-zero-trust-platform</a></h3>
+      <p><b>Private AKS | ArgoCD GitOps | Kyverno | Cilium</b></p>
+      <p>Private Azure Kubernetes platform with Entra Workload Identity (OIDC), Cilium eBPF network policies, ArgoCD App-of-Apps reconciliation, Kyverno admission enforcement, and Trivy container DevSecOps gates.</p>
+      <code>terraform/</code> • <code>gitops/</code> • <code>policies/kyverno/</code>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛡️ <a href="https://github.com/pankajyadav-devsecops/cloud-security-sentinel-compliance-pack">cloud-security-sentinel-compliance-pack</a></h3>
+      <p><b>Microsoft Sentinel | CIS Policies | SOAR | SecOps</b></p>
+      <p>Policy-as-Code CIS/TLS compliance baseline paired with Microsoft Sentinel KQL threat-hunting rules, Logic App SOAR VM quarantine playbooks, and Key Vault secret/certificate expiry auditing.</p>
+      <code>azure-policies/</code> • <code>sentinel/</code> • <code>soar-playbooks/</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌐 <a href="https://github.com/pankajyadav-devsecops/multi-region-bcdr-chaos-drills">multi-region-bcdr-chaos-drills</a></h3>
+      <p><b>Multi-Region DR | Front Door | Chaos Studio | RPO/RTO</b></p>
+      <p>Active-Passive multi-region resilience blueprint using Azure Front Door, SQL Failover Groups, and RA-GRS storage, backed by Azure Chaos Studio fault drills and automated RTO validation scripts.</p>
+      <code>terraform/</code> • <code>chaos-experiments/</code> • <code>runbooks/</code>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🚀 <a href="https://github.com/pankajyadav-devsecops/platform-engineering-subscription-vending">platform-engineering-subscription-vending</a></h3>
+      <p><b>IDP | Subscription Vending | Pre-Commit | Golden Apps</b></p>
+      <p>Self-service Internal Developer Platform automating Management Group attachment, FinOps budgets, Spoke VNets, and GitHub OIDC identities, plus hardened Dockerfile templates and pre-commit hooks.</p>
+      <code>subscription-vending/</code> • <code>golden-templates/</code> • <code>scripts/</code>
+    </td>
+  </tr>
 </table>
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:A78BFA,50:00D2FF,100:0A1120&height=3" width="100%" alt="divider" />
@@ -272,6 +300,8 @@ flowchart LR
 
 ## 6. Business Continuity, Resiliency & Technical Leadership
 
+Backed by [multi-region-bcdr-chaos-drills](https://github.com/pankajyadav-devsecops/multi-region-bcdr-chaos-drills), [aks-gitops-zero-trust-platform](https://github.com/pankajyadav-devsecops/aks-gitops-zero-trust-platform), [cloud-security-sentinel-compliance-pack](https://github.com/pankajyadav-devsecops/cloud-security-sentinel-compliance-pack), and [platform-engineering-subscription-vending](https://github.com/pankajyadav-devsecops/platform-engineering-subscription-vending).
+
 ```mermaid
 flowchart LR
     Tiering["RPO / RTO Tiering<br/>Tier-1 vs Tier-2 Workloads"] --> Protection["Data & Secret Protection<br/>Backup + Soft Delete + Purge Guard"]
@@ -292,7 +322,8 @@ flowchart LR
 | :--- | :--- |
 | **Cloud & Landing Zones** | ![Azure](https://img.shields.io/badge/Microsoft%20Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white) ![CAF](https://img.shields.io/badge/Cloud%20Adoption%20Framework-0A1120?style=flat-square) ![Hub-Spoke](https://img.shields.io/badge/Hub--Spoke%20Zero%20Trust-00D2FF?style=flat-square) |
 | **Infrastructure as Code** | ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white) ![Bicep](https://img.shields.io/badge/Azure%20Bicep-0078D4?style=flat-square) ![TFLint](https://img.shields.io/badge/TFLint-1E1B4B?style=flat-square) |
-| **CI/CD & DevSecOps** | ![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps-0078D7?style=flat-square&logo=azuredevops&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![Checkov](https://img.shields.io/badge/Checkov-10B981?style=flat-square) ![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=flat-square) ![Gitleaks](https://img.shields.io/badge/Gitleaks-EF4444?style=flat-square) |
+| **CI/CD & DevSecOps** | ![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps-0078D7?style=flat-square&logo=azuredevops&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white) ![Checkov](https://img.shields.io/badge/Checkov-10B981?style=flat-square) ![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=flat-square) ![Gitleaks](https://img.shields.io/badge/Gitleaks-EF4444?style=flat-square) |
+| **Containers & SecOps** | ![AKS](https://img.shields.io/badge/Azure%20AKS-0078D4?style=flat-square&logo=kubernetes&logoColor=white) ![Kyverno](https://img.shields.io/badge/Kyverno-10B981?style=flat-square) ![Microsoft Sentinel](https://img.shields.io/badge/Microsoft%20Sentinel-0078D4?style=flat-square) ![Chaos Studio](https://img.shields.io/badge/Chaos%20Studio-EF4444?style=flat-square) |
 | **Scripting & FinOps** | ![PowerShell](https://img.shields.io/badge/PowerShell%207-5391FE?style=flat-square&logo=powershell&logoColor=white) ![Python](https://img.shields.io/badge/Python%203.11-3776AB?style=flat-square&logo=python&logoColor=white) ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white) ![Infracost](https://img.shields.io/badge/Infracost-8B5CF6?style=flat-square) |
 | **Governance & Telemetry** | ![Azure Policy](https://img.shields.io/badge/Azure%20Policy-0078D4?style=flat-square) ![Log Analytics](https://img.shields.io/badge/Log%20Analytics%20KQL-00D2FF?style=flat-square) ![Azure Migrate](https://img.shields.io/badge/Azure%20Migrate-10B981?style=flat-square) |
 
